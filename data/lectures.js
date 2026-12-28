@@ -140,9 +140,9 @@ window.LECTURES = [
     "formulas": [
       "x̄ = Σxᵢ/n",
       "s² = Σ(xᵢ − x̄)²/(n−1) ; s = √s²",
-      "IQR = Q3 − Q1",
-      "Hàng rào: Q1 − 1,5·IQR ; Q3 + 1,5·IQR",
       "Σ(xᵢ−c)² = Σ(xᵢ−x̄)² + n(c−x̄)²",
+      "IQR = Q3 − Q1",
+      "Ngoại lai: x < Q1 − 1,5·IQR hoặc x > Q3 + 1,5·IQR",
       "Y = aX+b: ȳ = a·x̄+b ; s_Y = |a|·s_X ; IQR_Y = |a|·IQR_X"
     ],
     "trap": "Tỉ lệ toàn bộ, theo hàng, theo cột khác nghĩa nhau. Cùng trung bình và SD chưa chắc cùng phân phối.",
@@ -337,7 +337,10 @@ window.LECTURES = [
     "formulas": [
       "r = 1/(n−1) · Σ[(xᵢ−x̄)/s_x]·[(yᵢ−ȳ)/s_y]",
       "ŷ = b₀ + b₁x ; eᵢ = yᵢ − ŷᵢ",
+      "b₁ = Sxy/Sxx = r·(s_y/s_x)",
+      "b₀ = ȳ − b₁x̄",
       "SSE = Σ(yᵢ − ŷᵢ)²",
+      "Σeᵢ = 0 ; Σxᵢeᵢ = 0",
       "ŷ = b₀ + b₁x₁ + … + b_p x_p"
     ],
     "trap": "r = 0 không có nghĩa là độc lập (y = x² đối xứng). Hệ số từ dữ liệu quan sát không tự là nhân quả.",
@@ -432,9 +435,12 @@ window.LECTURES = [
     "formulas": [
       "P(A đối) = 1 − P(A)",
       "P(A∪B) = P(A)+P(B)−P(A∩B)",
+      "P(A|B) = P(A∩B)/P(B)",
       "P(A∩B) = P(A)·P(B|A)",
+      "Độc lập: P(A∩B) = P(A)·P(B)",
+      "Xung khắc: P(A∩B) = 0",
       "P(B) = Σ P(B|Aᵢ)·P(Aᵢ)",
-      "P(Aⱼ|B) = P(B|Aⱼ)P(Aⱼ) / Σ P(B|Aᵢ)P(Aᵢ)",
+      "Bayes: P(Aⱼ|B) = P(B|Aⱼ)P(Aⱼ) / Σ P(B|Aᵢ)P(Aᵢ)",
       "P(ít nhất một, n lần độc lập) = 1 − (1−p)ⁿ"
     ],
     "trap": "Hai biến cố xung khắc có xác suất dương thì không độc lập. Đừng đảo P(A|B) thành P(B|A).",
@@ -533,7 +539,11 @@ window.LECTURES = [
     ],
     "formulas": [
       "F(x) = P(X ≤ x) ; P(a < X ≤ b) = F(b) − F(a)",
-      "P(X = x) = độ nhảy của F tại x"
+      "Đều rời rạc: P(X=x) = 1/m",
+      "Bernoulli: P(X=1) = p ; P(X=0) = 1−p",
+      "Nhị thức: P(X=k) = C(n,k) pᵏ(1−p)ⁿ⁻ᵏ",
+      "Siêu bội: P(X=k) = C(K,k)·C(N−K,n−k)/C(N,n)",
+      "Poisson: P(X=k) = e^(−λ) λᵏ/k!"
     ],
     "trap": "SciPy: sf(k) = P(X > k), nên “ít nhất k” là sf(k−1). Đổi khoảng thời gian thì đổi λ.",
     "example": "λ = 4 × số phút; 30 giây ⇒ λ = 2, P(ít nhất 1) = 1 − e⁻².",
@@ -634,18 +644,23 @@ window.LECTURES = [
       }
     ],
     "formulas": [
+      "F(x) = P(X ≤ x) = ∫ f(t)dt từ −∞ đến x",
       "E(X) = Σ x·p(x) hoặc ∫ x f(x) dx",
       "E(aX+bY) = a·E(X) + b·E(Y)",
-      "Var(aX+b) = a²·Var(X)",
+      "Var(X) = E(X²) − [E(X)]²",
+      "Var(aX+b) = a²·Var(X) ; SD(aX+b) = |a|·SD(X)",
       "Độc lập: Var(X±Y) = Var(X) + Var(Y)",
-      "Bernoulli: p ; p(1−p)",
-      "Nhị thức: np ; np(1−p)",
-      "Poisson: λ ; λ",
-      "Siêu bội: nK/N ; np(1−p)(N−n)/(N−1), p=K/N",
-      "Đều: (a+b)/2 ; (b−a)²/12",
+      "Bernoulli: E = p ; Var = p(1−p)",
+      "Nhị thức: E = np ; Var = np(1−p)",
+      "Poisson: E = λ ; Var = λ",
+      "Siêu bội (p=K/N): E = np ; Var = np(1−p)(N−n)/(N−1)",
+      "Đều U(a,b): E = (a+b)/2 ; Var = (b−a)²/12",
       "Mũ: E = 1/λ ; P(X > t) = e^(−λt)",
-      "Z = (x−μ)/σ",
-      "Tổng: E = nμ, SD = σ√n ; Trung bình: E = μ, SD = σ/√n"
+      "Z = (X−μ)/σ",
+      "Tổng iid: E = nμ ; SD = σ√n",
+      "Trung bình iid: E = μ ; SD = σ/√n",
+      "Chebyshev: P(|X−μ| ≥ h) ≤ σ²/h²",
+      "CLT: Z = (M̄ₙ − μ)/(σ/√n) ≈ N(0,1)"
     ],
     "trap": "Mật độ f(x) không phải xác suất; P(X = x) = 0. Phương sai cộng được nhờ độc lập.",
     "example": "f(x)=cx trên [0,2] ⇒ c = 1/2, F(x)=x²/4, trung vị √2.",
@@ -715,7 +730,8 @@ window.LECTURES = [
       }
     ],
     "formulas": [
-      "E(aX+b) = aE(X)+b"
+      "Tuần ôn tích hợp: dùng công thức tuần 1–7",
+      "E(aX+b) = a·E(X)+b"
     ],
     "trap": "Lỗi xuất hiện theo lô thì phải xem lại việc cộng phương sai. Tỉ lệ 8% dương tính giả khác tỉ lệ “không bệnh trong số dương tính”.",
     "example": "Tỉ lệ nền 2%, nhạy 96%, dương giả 8%: P(bệnh|+) = 0,0192/0,0976.",
@@ -802,10 +818,11 @@ window.LECTURES = [
     "formulas": [
       "SE(X̄) = σ/√n ; SE(p̂) = √(p(1−p)/n)",
       "Biết σ, tổng thể chuẩn: x̄ ± z(α/2)·σ/√n",
-      "Chưa biết σ, mẫu lớn: x̄ ± z(α/2)·s/√n (xấp xỉ)",
+      "Chưa biết σ, mẫu lớn: x̄ ± z(α/2)·s/√n",
       "Chưa biết σ, tổng thể chuẩn: x̄ ± t(α/2, n−1)·s/√n",
-      "Cỡ mẫu cho trung bình: n ≥ (z(α/2)·σ₀/E)²",
-      "Cỡ mẫu cho tỉ lệ: n ≥ z²·p₀(1−p₀)/E²"
+      "Tỉ lệ: p̂ ± z(α/2)·√(p̂(1−p̂)/n)",
+      "Cỡ mẫu trung bình: n ≥ (z(α/2)·σ₀/E)²",
+      "Cỡ mẫu tỉ lệ: n ≥ z(α/2)²·p₀(1−p₀)/E²"
     ],
     "trap": "Khoảng tin cậy không chứa “95% cá thể”. Tăng n không sửa được mẫu tự chọn. Biên sai số giảm 3 lần cần n gấp 9.",
     "example": "135/500 = 0,27; biên 95% = 1,96·√(0,27·0,73/500).",
@@ -911,10 +928,11 @@ window.LECTURES = [
     ],
     "formulas": [
       "Tỉ lệ 0–1: K* ~ Binomial(n, p̂) ; SE* = √(p̂(1−p̂)/n)",
-      "SE_boot = √( Σ(T*_b − T̄*)² / (B−1) )",
+      "SE_boot = √( Σ(T*_b − T̄*)²/(B−1) )",
       "Khoảng phân vị 95%: [q*₀.₀₂₅ ; q*₀.₉₇₅]",
-      "K | H₀ ~ Binomial(n, p₀)",
+      "Dưới H₀: K ~ Binomial(n, p₀)",
       "SE theo H₀: √(p₀(1−p₀)/n) ; Z = (p̂−p₀)/SE",
+      "p một phía phải = P(T ≥ t quan sát | H₀)",
       "Gán lại nhóm: P(K=k) = C(D,k)·C(N−D,n_A−k)/C(N,n_A)"
     ],
     "trap": "Bootstrap không sửa sai lệch chọn mẫu. Tăng số lần mô phỏng không tăng cỡ mẫu gốc.",
@@ -1029,17 +1047,20 @@ window.LECTURES = [
     ],
     "formulas": [
       "Một trung bình, biết σ: z = (x̄−μ₀)/(σ/√n)",
+      "Một trung bình, chưa biết σ: t = (x̄−μ₀)/(s/√n), df = n−1",
+      "Một tỉ lệ: z = (p̂−p₀)/√(p₀(1−p₀)/n)",
       "Hai TB, biết σ₁, σ₂: z = (x̄₁−x̄₂−Δ₀)/√(σ₁²/n₁+σ₂²/n₂)",
-      "Phương sai gộp: sp² = ((n₁−1)s₁²+(n₂−1)s₂²)/(n₁+n₂−2)",
+      "sp² = ((n₁−1)s₁²+(n₂−1)s₂²)/(n₁+n₂−2)",
       "t gộp = (x̄₁−x̄₂−Δ₀)/(sp·√(1/n₁+1/n₂)), df = n₁+n₂−2",
       "t không gộp = (x̄₁−x̄₂−Δ₀)/√(s₁²/n₁+s₂²/n₂)",
-      "df xấp xỉ ν = (v₁+v₂)² / (v₁²/(n₁−1)+v₂²/(n₂−1)), vᵢ = sᵢ²/nᵢ",
+      "ν = (v₁+v₂)²/(v₁²/(n₁−1)+v₂²/(n₂−1)), vᵢ = sᵢ²/nᵢ",
       "Ghép cặp: t = (d̄−Δ₀)/(s_D/√n), df = n−1",
       "Hai tỉ lệ: z = (p̂₁−p̂₂)/√(p̂(1−p̂)(1/n₁+1/n₂)), p̂ = (x₁+x₂)/(n₁+n₂)",
-      "Hai phương sai: F = s₁²/s₂², df (n₁−1, n₂−1)",
+      "F = s₁²/s₂², df (n₁−1, n₂−1)",
       "χ²: Q = Σ(O−E)²/E",
       "Độ phù hợp: Eᵢ = n·pᵢ₀, df = k−1",
-      "Độc lập: Eᵢⱼ = (tổng hàng)(tổng cột)/n, df = (r−1)(c−1)"
+      "Độc lập: Eᵢⱼ = (tổng hàng)(tổng cột)/n, df = (r−1)(c−1)",
+      "Lực = 1 − β"
     ],
     "trap": "Không bác bỏ H₀ ≠ chứng minh H₀. Kiểm định tỉ lệ dùng p₀ trong sai số chuẩn. Chọn hướng Hₐ trước khi xem số liệu.",
     "example": "n=25, x̄=52, s=5, μ₀=50: t = 2. Một phía (1,711) bác bỏ; hai phía (2,064) không.",
@@ -1175,8 +1196,8 @@ window.LECTURES = [
       "ATE = E[Y(1) − Y(0)]",
       "ATT = E[Y(1)−Y(0) | Z=1] ; ATC = E[Y(1)−Y(0) | Z=0]",
       "ATE = P(Z=1)·ATT + P(Z=0)·ATC",
-      "(Y(1), Y(0)) ⟂ Z | X",
-      "0 < P(Z=1 | X=x) < 1",
+      "Ignorability: (Y(1), Y(0)) ⟂ Z | X",
+      "Positivity: 0 < P(Z=1 | X=x) < 1",
       "ATE = Σₓ [E(Y|Z=1,X=x) − E(Y|Z=0,X=x)]·P(X=x)"
     ],
     "trap": "Ngẫu nhiên hóa không làm hai nhóm giống hệt nhau. ATE dương vẫn có cá thể bị tác động âm.",
@@ -1292,10 +1313,11 @@ window.LECTURES = [
       "Số cách gán theo khối = Π C(nₖ, mₖ)",
       "τ̂ khối = Σ (nₖ/N)(Ȳ₁ₖ − Ȳ₀ₖ)",
       "SE cụm = √(s²c1/K₁ + s²c0/K₀)",
-      "Kiểm định A/B: z = (p̂_B−p̂_A)/√(p̂(1−p̂)(1/n_A+1/n_B))",
-      "CI hai tỉ lệ (không gộp): Δ̂ ± 1,96·√(p̂_A(1−p̂_A)/n_A + p̂_B(1−p̂_B)/n_B)",
-      "R₁ = a/(a+b) ; R₀ = c/(c+d) ; RD = R₁−R₀ ; RR = R₁/R₀",
-      "OR = ad/(bc)"
+      "Δ̂ = p̂_B − p̂_A ; mức tăng tương đối = Δ̂/p̂_A",
+      "Kiểm định A/B: z = Δ̂/√(p̂(1−p̂)(1/n_A+1/n_B))",
+      "CI hai tỉ lệ: Δ̂ ± 1,96·√(p̂_A(1−p̂_A)/n_A + p̂_B(1−p̂_B)/n_B)",
+      "R₁ = a/(a+b) ; R₀ = c/(c+d)",
+      "RD = R₁−R₀ ; RR = R₁/R₀ ; OR = ad/(bc)"
     ],
     "trap": "Đếm sinh viên thay vì lớp (đơn vị được gán) làm thổi phồng cỡ mẫu. Bệnh–chứng không cho trực tiếp nguy cơ.",
     "example": "Nghiên cứu bệnh–chứng 24/16 và 24/56: OR = (24×56)/(16×24) = 3,5.",
@@ -1404,9 +1426,13 @@ window.LECTURES = [
       }
     ],
     "formulas": [
-      "H₀: β₁ = 0 ; bác bỏ khi |T| > t* (df = n−2)",
-      "SST = SSR + SSE ; R² = SSR/SST",
-      "Hồi quy đơn: RSE = √(RSS/(n−2))"
+      "T = r√(n−2)/√(1−r²) = b₁/SE(b₁)",
+      "SE(b₁) = √(σ̂²/Σ(xᵢ−x̄)²)",
+      "Bác bỏ H₀: β₁ = 0 khi |T| > t*(n−2, α/2)",
+      "SST = SSR + SSE ; R² = SSR/SST = 1 − RSS/TSS",
+      "RSE = σ̂ = √(RSS/(n−p−1)) ; hồi quy đơn: √(RSS/(n−2))",
+      "R² hiệu chỉnh = 1 − [RSS/(n−p−1)]/[TSS/(n−1)]",
+      "VIFⱼ = 1/(1−Rⱼ²)"
     ],
     "trap": "Thêm biến gần như luôn làm R² tăng. Cùng R² chưa chắc cùng RSE. n là số người, không phải số hàng bảng tần số.",
     "example": "Mẫu A: n=32, RSS=120 ⇒ RSE=2 giây; mẫu B: n=12, RSS=90 ⇒ RSE=3 giây.",
@@ -1503,8 +1529,14 @@ window.LECTURES = [
       }
     ],
     "formulas": [
+      "RMSE = √(Σ(yᵢ−ŷᵢ)²/m)",
+      "p̂ = 1/(1+e^−(b₀+b₁x₁+…))",
       "odds = p̂/(1−p̂) ; log(odds) = b₀ + b₁x₁ + …",
-      "Accuracy = (TP+TN)/(TP+TN+FP+FN)"
+      "OR = e^(bⱼ)",
+      "Accuracy = (TP+TN)/(TP+TN+FP+FN)",
+      "Precision = TP/(TP+FP)",
+      "Recall = TP/(TP+FN)",
+      "F1 = 2PR/(P+R)"
     ],
     "trap": "e^b nhân vào odds, không cộng vào xác suất. Lỗi 2%: luôn đoán “không lỗi” đạt accuracy 98% nhưng recall 0.",
     "example": "Mô hình A: P≈0,91, R=0,40; B: P≈0,68, R=0,84. Bỏ sót đắt thì chọn B.",
