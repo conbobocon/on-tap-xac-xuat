@@ -38,3 +38,4 @@ Sửa mảng `window.LECTURES` trong `data/lectures.js`. Mẫu một bài:
 - Khái niệm và câu quiz đầu tiên tự thành flashcard.
 - Nội dung được chèn dạng HTML: viết `&lt;` thay cho `<` nếu ngay sau nó là chữ cái. Công thức không chứa dấu `"`.
 - Mục **Công thức** tự gom trường `formulas` của mọi bài.
+- Trường `symbols` là chú thích ký hiệu: `[["b₀", "hệ số chặn"]]`.
