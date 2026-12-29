@@ -92,7 +92,8 @@ window.LECTURES = [
         ],
         "explain": "Cách lưu không cho biết ý nghĩa."
       }
-    ]
+    ],
+    "symbols": []
   },
   {
     "week": 2,
@@ -194,6 +195,48 @@ window.LECTURES = [
         ],
         "explain": "SD nhân |a|, không chịu b."
       }
+    ],
+    "symbols": [
+      [
+        "n",
+        "số quan sát"
+      ],
+      [
+        "xᵢ",
+        "giá trị quan sát thứ i"
+      ],
+      [
+        "x̄",
+        "trung bình mẫu"
+      ],
+      [
+        "Σ",
+        "tổng theo mọi i"
+      ],
+      [
+        "s², s",
+        "phương sai mẫu, độ lệch chuẩn mẫu (s_X, s_Y: của X, của Y)"
+      ],
+      [
+        "c",
+        "một hằng số bất kỳ"
+      ],
+      [
+        "Q1, Q3",
+        "tứ phân vị thứ nhất, thứ ba"
+      ],
+      [
+        "IQR",
+        "khoảng tứ phân vị"
+      ],
+      [
+        "a, b",
+        "hằng số đổi đơn vị trong Y = aX+b (a nhân, b cộng)"
+      ],
+      [
+        "ȳ",
+        "trung bình của Y"
+      ]
     ]
   },
   {
@@ -289,6 +332,16 @@ window.LECTURES = [
         ],
         "explain": "Không biến nào điều khiển màu."
       }
+    ],
+    "symbols": [
+      [
+        "Tỉ trọng nhóm",
+        "phần của nhóm trong toàn bộ dữ liệu"
+      ],
+      [
+        "Tỉ lệ trong nhóm",
+        "tỉ lệ kết quả đang xét, tính riêng trong nhóm đó"
+      ]
     ]
   },
   {
@@ -395,6 +448,60 @@ window.LECTURES = [
         ],
         "explain": "Một bên giữ x₂ cố định."
       }
+    ],
+    "symbols": [
+      [
+        "r",
+        "hệ số tương quan Pearson, từ −1 đến 1"
+      ],
+      [
+        "x, y",
+        "biến dự đoán, biến kết quả"
+      ],
+      [
+        "x̄, ȳ",
+        "trung bình của x, y"
+      ],
+      [
+        "s_x, s_y",
+        "độ lệch chuẩn mẫu của x, y"
+      ],
+      [
+        "n",
+        "số cặp quan sát"
+      ],
+      [
+        "ŷ",
+        "giá trị dự đoán"
+      ],
+      [
+        "b₀",
+        "hệ số chặn: ŷ khi các biến dự đoán bằng 0"
+      ],
+      [
+        "b₁",
+        "hệ số góc: ŷ đổi bao nhiêu khi x tăng 1 đơn vị"
+      ],
+      [
+        "b_p, x_p",
+        "hệ số và biến dự đoán thứ p"
+      ],
+      [
+        "eᵢ",
+        "phần dư: quan sát trừ dự đoán"
+      ],
+      [
+        "Sxx",
+        "Σ(xᵢ−x̄)²"
+      ],
+      [
+        "Sxy",
+        "Σ(xᵢ−x̄)(yᵢ−ȳ)"
+      ],
+      [
+        "SSE",
+        "tổng bình phương phần dư"
+      ]
     ]
   },
   {
@@ -492,6 +599,40 @@ window.LECTURES = [
         ],
         "explain": "1 − 13/137."
       }
+    ],
+    "symbols": [
+      [
+        "A, B",
+        "các biến cố"
+      ],
+      [
+        "A đối",
+        "biến cố A không xảy ra"
+      ],
+      [
+        "A∪B",
+        "A hoặc B (ít nhất một)"
+      ],
+      [
+        "A∩B",
+        "cả A và B"
+      ],
+      [
+        "P(A|B)",
+        "xác suất của A khi biết B đã xảy ra"
+      ],
+      [
+        "Aᵢ, Aⱼ",
+        "các phần của một phân hoạch (các nguyên nhân)"
+      ],
+      [
+        "p",
+        "xác suất xảy ra trong mỗi lần"
+      ],
+      [
+        "n",
+        "số lần thử độc lập"
+      ]
     ]
   },
   {
@@ -594,6 +735,52 @@ window.LECTURES = [
         ],
         "explain": "λ tỉ lệ với độ dài khoảng."
       }
+    ],
+    "symbols": [
+      [
+        "X",
+        "biến ngẫu nhiên"
+      ],
+      [
+        "x, k",
+        "giá trị cụ thể mà X nhận"
+      ],
+      [
+        "F(x)",
+        "hàm phân phối tích lũy"
+      ],
+      [
+        "a, b",
+        "hai đầu khoảng đang xét"
+      ],
+      [
+        "m",
+        "số giá trị có thể trong phân phối đều"
+      ],
+      [
+        "p",
+        "xác suất thành công"
+      ],
+      [
+        "n",
+        "số lần thử (nhị thức) hoặc cỡ mẫu (siêu bội)"
+      ],
+      [
+        "N",
+        "số phần tử của tổng thể"
+      ],
+      [
+        "K",
+        "số phần tử thành công trong tổng thể"
+      ],
+      [
+        "C(n,k)",
+        "số tổ hợp chọn k từ n"
+      ],
+      [
+        "λ",
+        "số lần xảy ra trung bình trong khoảng đang xét"
+      ]
     ]
   },
   {
@@ -712,6 +899,64 @@ window.LECTURES = [
         ],
         "explain": "Hệ số −1 được bình phương."
       }
+    ],
+    "symbols": [
+      [
+        "f(x)",
+        "hàm mật độ xác suất"
+      ],
+      [
+        "F(x)",
+        "hàm phân phối tích lũy"
+      ],
+      [
+        "t",
+        "biến tích phân; trong P(X > t) là mốc thời gian"
+      ],
+      [
+        "E, Var, SD",
+        "kỳ vọng, phương sai, độ lệch chuẩn"
+      ],
+      [
+        "a, b",
+        "hằng số; với U(a,b) là hai đầu khoảng"
+      ],
+      [
+        "p, n",
+        "xác suất thành công; số lần thử, cỡ mẫu"
+      ],
+      [
+        "λ",
+        "tham số Poisson (số lần trung bình) hoặc tốc độ của phân phối mũ"
+      ],
+      [
+        "K, N",
+        "số thành công và cỡ tổng thể (siêu bội)"
+      ],
+      [
+        "μ, σ",
+        "trung bình và độ lệch chuẩn của tổng thể"
+      ],
+      [
+        "Z",
+        "biến đã chuẩn hóa"
+      ],
+      [
+        "iid",
+        "độc lập, cùng phân phối"
+      ],
+      [
+        "h",
+        "ngưỡng độ lệch khỏi trung bình"
+      ],
+      [
+        "M̄ₙ",
+        "trung bình của n quan sát"
+      ],
+      [
+        "N(0,1)",
+        "chuẩn tắc"
+      ]
     ]
   },
   {
@@ -746,6 +991,16 @@ window.LECTURES = [
         ],
         "explain": "Kỳ vọng tuyến tính không cần độc lập."
       }
+    ],
+    "symbols": [
+      [
+        "a, b",
+        "hằng số"
+      ],
+      [
+        "E(X)",
+        "kỳ vọng của X"
+      ]
     ]
   },
   {
@@ -885,6 +1140,48 @@ window.LECTURES = [
         ],
         "explain": "p(1−p) lớn nhất tại 0,5."
       }
+    ],
+    "symbols": [
+      [
+        "SE",
+        "sai số chuẩn"
+      ],
+      [
+        "X̄, x̄",
+        "trung bình mẫu (biến ngẫu nhiên, giá trị tính được)"
+      ],
+      [
+        "σ, σ₀",
+        "độ lệch chuẩn tổng thể, giá trị dự kiến của nó"
+      ],
+      [
+        "s",
+        "độ lệch chuẩn mẫu"
+      ],
+      [
+        "n",
+        "cỡ mẫu"
+      ],
+      [
+        "p, p̂",
+        "tỉ lệ tổng thể, tỉ lệ mẫu"
+      ],
+      [
+        "p₀",
+        "tỉ lệ dự kiến để tính cỡ mẫu"
+      ],
+      [
+        "α",
+        "1 − mức tin cậy (95% thì α = 0,05)"
+      ],
+      [
+        "z(α/2), t(α/2, n−1)",
+        "giá trị tới hạn chuẩn tắc; t với n−1 bậc tự do"
+      ],
+      [
+        "E",
+        "biên sai số tối đa cho phép (không phải kỳ vọng)"
+      ]
     ]
   },
   {
@@ -996,6 +1293,48 @@ window.LECTURES = [
         ],
         "explain": "Bootstrap không tạo ra nhóm chưa quan sát."
       }
+    ],
+    "symbols": [
+      [
+        "K*, K",
+        "số thành công trong mẫu bootstrap; trong mẫu dưới H₀ hoặc sau khi gán lại"
+      ],
+      [
+        "n, p̂",
+        "cỡ mẫu, tỉ lệ mẫu"
+      ],
+      [
+        "SE*, SE_boot",
+        "sai số chuẩn bootstrap"
+      ],
+      [
+        "B",
+        "số lần lặp bootstrap"
+      ],
+      [
+        "T*_b, T̄*",
+        "thống kê ở lần lặp b, trung bình của chúng"
+      ],
+      [
+        "q*₀.₀₂₅, q*₀.₉₇₅",
+        "phân vị 2,5% và 97,5% của các thống kê bootstrap"
+      ],
+      [
+        "H₀, p₀",
+        "giả thuyết không, tỉ lệ theo H₀"
+      ],
+      [
+        "Z",
+        "thống kê đã chuẩn hóa"
+      ],
+      [
+        "T, t",
+        "thống kê kiểm định, giá trị quan sát được"
+      ],
+      [
+        "N, D, n_A, k",
+        "tổng số đơn vị, tổng số kết quả đạt, cỡ nhóm A, số đạt trong nhóm A"
+      ]
     ]
   },
   {
@@ -1150,6 +1489,68 @@ window.LECTURES = [
         ],
         "explain": "Dưới H₀ hai nhóm có chung p."
       }
+    ],
+    "symbols": [
+      [
+        "μ₀, p₀, Δ₀",
+        "giá trị của trung bình, tỉ lệ, hiệu trong H₀"
+      ],
+      [
+        "x̄, s, n",
+        "trung bình mẫu, độ lệch chuẩn mẫu, cỡ mẫu (chỉ số 1, 2: nhóm 1, 2)"
+      ],
+      [
+        "σ",
+        "độ lệch chuẩn tổng thể (đã biết)"
+      ],
+      [
+        "z, t",
+        "thống kê kiểm định theo chuẩn tắc, theo Student"
+      ],
+      [
+        "df, ν",
+        "bậc tự do"
+      ],
+      [
+        "sp²",
+        "phương sai gộp"
+      ],
+      [
+        "vᵢ",
+        "sᵢ²/nᵢ"
+      ],
+      [
+        "d̄, s_D",
+        "trung bình và độ lệch chuẩn của các hiệu ghép cặp"
+      ],
+      [
+        "p̂, x₁, x₂",
+        "tỉ lệ mẫu (gộp khi so hai nhóm), số thành công mỗi nhóm"
+      ],
+      [
+        "F",
+        "tỉ số hai phương sai mẫu"
+      ],
+      [
+        "Q",
+        "thống kê khi bình phương"
+      ],
+      [
+        "O, E",
+        "tần số quan sát, tần số kỳ vọng"
+      ],
+      [
+        "pᵢ₀",
+        "tỉ lệ của nhóm i theo H₀"
+      ],
+      [
+        "k, r, c",
+        "số nhóm; số hàng, số cột"
+      ],
+      [
+        "β",
+        "xác suất sai lầm loại II"
+      ]
     ]
   },
   {
@@ -1258,6 +1659,44 @@ window.LECTURES = [
         ],
         "explain": "Cơ cấu tầng là biến gây nhiễu."
       }
+    ],
+    "symbols": [
+      [
+        "Y(1), Y(0)",
+        "kết quả tiềm năng khi có, khi không can thiệp"
+      ],
+      [
+        "i",
+        "cá thể thứ i"
+      ],
+      [
+        "τᵢ",
+        "tác động lên cá thể i"
+      ],
+      [
+        "Z",
+        "nhóm được gán: 1 can thiệp, 0 đối chứng"
+      ],
+      [
+        "ATE, ATT, ATC",
+        "tác động trung bình: toàn bộ, nhóm được can thiệp, nhóm đối chứng"
+      ],
+      [
+        "X, x",
+        "biến nền, một giá trị của nó"
+      ],
+      [
+        "⟂",
+        "độc lập"
+      ],
+      [
+        "|",
+        "với điều kiện"
+      ],
+      [
+        "E, P",
+        "kỳ vọng, xác suất"
+      ]
     ]
   },
   {
@@ -1380,6 +1819,64 @@ window.LECTURES = [
         ],
         "explain": "Gộp dùng cho kiểm định dưới H₀."
       }
+    ],
+    "symbols": [
+      [
+        "τ̂",
+        "tác động ước lượng"
+      ],
+      [
+        "Ȳ₁, Ȳ₀",
+        "trung bình kết quả nhóm mới, nhóm đối chứng"
+      ],
+      [
+        "s₁², s₀², n₁, n₀",
+        "phương sai mẫu và cỡ của hai nhóm"
+      ],
+      [
+        "CI",
+        "khoảng tin cậy"
+      ],
+      [
+        "nₖ, mₖ, N",
+        "số đơn vị trong khối k, số được gán mới trong khối, tổng số đơn vị"
+      ],
+      [
+        "Π",
+        "tích theo mọi khối"
+      ],
+      [
+        "s²c1, s²c0, K₁, K₀",
+        "phương sai giữa các trung bình cụm và số cụm của hai nhóm"
+      ],
+      [
+        "p̂_A, p̂_B, n_A, n_B",
+        "tỉ lệ chuyển đổi và cỡ nhóm A, B"
+      ],
+      [
+        "p̂",
+        "tỉ lệ gộp của hai nhóm"
+      ],
+      [
+        "Δ̂",
+        "p̂_B − p̂_A"
+      ],
+      [
+        "a, b",
+        "phơi nhiễm: mắc bệnh, không mắc bệnh (số người)"
+      ],
+      [
+        "c, d",
+        "không phơi nhiễm: mắc bệnh, không mắc bệnh (số người)"
+      ],
+      [
+        "R₁, R₀",
+        "nguy cơ ở nhóm phơi nhiễm, không phơi nhiễm"
+      ],
+      [
+        "RD, RR, OR",
+        "hiệu nguy cơ, tỉ số nguy cơ, tỉ số chênh"
+      ]
     ]
   },
   {
@@ -1475,6 +1972,56 @@ window.LECTURES = [
         ],
         "explain": "|T| nhỏ hơn ngưỡng."
       }
+    ],
+    "symbols": [
+      [
+        "r",
+        "hệ số tương quan mẫu"
+      ],
+      [
+        "n, p",
+        "số quan sát, số biến dự đoán"
+      ],
+      [
+        "T",
+        "thống kê kiểm định"
+      ],
+      [
+        "β₁, b₁",
+        "hệ số góc của tổng thể, ước lượng từ mẫu"
+      ],
+      [
+        "SE(b₁)",
+        "sai số chuẩn của b₁"
+      ],
+      [
+        "σ̂",
+        "ước lượng độ lệch chuẩn của sai số, bằng RSE"
+      ],
+      [
+        "t*",
+        "giá trị tới hạn t"
+      ],
+      [
+        "SST, TSS",
+        "tổng bình phương toàn phần (hai tên của cùng đại lượng)"
+      ],
+      [
+        "SSR",
+        "phần biến thiên do hồi quy giải thích"
+      ],
+      [
+        "SSE, RSS",
+        "tổng bình phương phần dư (RSS khác SSR)"
+      ],
+      [
+        "R²",
+        "hệ số xác định"
+      ],
+      [
+        "VIFⱼ, Rⱼ²",
+        "hệ số phóng đại phương sai của biến j; R² khi hồi quy xⱼ theo các biến còn lại"
+      ]
     ]
   },
   {
@@ -1579,6 +2126,48 @@ window.LECTURES = [
         ],
         "explain": "Chọn mô hình bằng validation/CV."
       }
+    ],
+    "symbols": [
+      [
+        "m",
+        "số quan sát của tập đang đánh giá"
+      ],
+      [
+        "yᵢ, ŷᵢ",
+        "giá trị thật, giá trị dự đoán"
+      ],
+      [
+        "p̂",
+        "xác suất dự đoán thuộc lớp 1"
+      ],
+      [
+        "e",
+        "cơ số tự nhiên, khoảng 2,718"
+      ],
+      [
+        "b₀, b₁, bⱼ",
+        "hệ số chặn, hệ số của biến x₁, của biến j (trên thang log-odds)"
+      ],
+      [
+        "odds, OR",
+        "số chênh, tỉ số chênh"
+      ],
+      [
+        "TP, TN",
+        "đoán đúng lớp 1, đoán đúng lớp 0"
+      ],
+      [
+        "FP, FN",
+        "báo động giả, bỏ sót"
+      ],
+      [
+        "P, R",
+        "precision, recall"
+      ],
+      [
+        "F1",
+        "trung bình điều hòa của P và R"
+      ]
     ]
   }
 ];
